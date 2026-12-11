@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice Studio</title><link rel="icon" href="/ui/favicon.png"><link rel="stylesheet" href="/ui/app.css">
+</head><body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M17 9h3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3-3h-3"/></svg></div>Notice Studio <small id="ver"></small></div>
+    <div class="nameBox" title="Draft name"><span id="dirty" style="color:var(--warn);display:none">●</span><input id="draftName" placeholder="Untitled notice" aria-label="Draft name" spellcheck="false"></div>
+    <div class="sp"></div>
+    <span class="chip" id="aiChip" title="Local AI through Ollama"><i class="dot" id="aiDot"></i><span id="aiText">Checking AI…</span></span>
+    <button class="btn" id="bNew" title="New notice (Alt+N)">New</button>
+    <button class="btn" id="bOpen" title="Open a saved draft (Ctrl+O)">Open</button>
+    <button class="btn" id="bTpl" title="Templates (Alt+T)">Templates</button>
+    <button class="btn" id="bSave" title="Save draft (Ctrl+S)">Save</button>
+    <button class="btn" id="bExport" title="Export (Alt+X)">Export</button>
+    <button class="btn ghost" id="bSet" title="Settings (Ctrl+,)">Settings</button>
+    <button class="btn ghost" id="bKeys" title="Keyboard shortcuts (?)">?</button>
+  </header>
+  <div id="banner" role="alert"><div class="msg" id="bannerMsg"></div><button class="btn sm" id="bannerBtn" style="display:none"></button></div>
+
+  <div class="layout" id="layout">
+    <aside class="brief card" id="brief" aria-label="Notice brief">
+      <section><h3>Audience</h3>
+        <div class="seg" id="audSeg" role="radiogroup" aria-label="Audience">
+          <label><input type="radio" name="aud" value="students">Students</label><label><input type="radio" name="aud" value="faculty">Faculty</label>
+          <label><input type="radio" name="aud" value="staff">Staff</label><label><input type="radio" name="aud" value="all">Everyone</label></div></section>
+      <section><h3>Notice type</h3><div class="types" id="typeGrid" role="radiogroup" aria-label="Notice type"></div></section>
+      <section><h3>Tone</h3>
+        <select class="field" id="tone" aria-label="Tone"><option value="neutral">Neutral and informative</option><option value="formal">Formal and professional</option><option value="friendly">Warm and friendly</option><option value="urgent">Urgent but calm</option><option value="empathetic">Empathetic and supportive</option></select></section>
+      <section><h3>Key facts</h3>
+        <label class="f" data-f="headline"><span>What is happening<b class="need"></b></span><textarea class="field" id="f_headline" rows="2" placeholder="Scheduled maintenance on the student email system"></textarea></label>
+        <div class="row2">
+          <label class="f full" data-f="dates"><span>Date(s)<b class="need"></b></span><input class="field" id="f_dates" placeholder="Saturday, December 12, 2026"></label>
+          <label class="f full" data-f="times"><span>Time(s)<b class="need"></b></span><input class="field" id="f_times" placeholder="10:00 PM to 2:00 AM ET"></label></div>
+        <label class="f" data-f="location"><span>Location<b class="need"></b></span><input class="field" id="f_location" placeholder="Building and room, or online"></label>
+        <div class="row2">
+          <label class="f" data-f="contact_name"><span>Contact name</span><input class="field" id="f_contact_name"></label>
+          <label class="f" data-f="contact_phone"><span>Contact phone</span><input class="field" id="f_contact_phone" placeholder="(555) 010-0199"></label></div>
+        <label class="f" data-f="contact_email"><span>Contact email</span><input class="field" id="f_contact_email" placeholder="help@example.edu"></label>
+        <label class="f" data-f="links"><span>Links (one per line)<b class="need"></b></span><textarea class="field" id="f_links" rows="2" placeholder="https://example.edu/status"></textarea></label>
+        <label class="f" data-f="action"><span>Action needed / deadline<b class="need"></b></span><textarea class="field" id="f_action" rows="2" placeholder="What should people do?"></textarea></label>
+        <label class="f" data-f="details"><span>Other details<b class="need"></b></span><textarea class="field" id="f_details" rows="3" placeholder="Who or what is affected, exceptions, anything else"></textarea></label>
+      </section>
+      <button class="btn primary draftbtn" id="bDraft">Draft both languages <kbd>Ctrl+Enter</kbd></button>
+    </aside>
+
+    <section class="editors" id="editors" aria-label="Notice in English and Spanish">
+      <article class="card lang en" id="cardEn">
+        <div class="lhead"><span class="badge">EN</span><b>English</b><button class="stale" id="staleEn" title="English was edited. Press Ctrl+] to update the Spanish.">ES out of date</button><span class="sp"></span>
+          <button class="btn sm" id="bToEs" title="Translate my English edit into Spanish (Ctrl+])">→ Spanish</button><button class="btn sm ghost" id="bCopyEn" title="Copy English (Alt+C)">Copy</button></div>
+        <div class="subj"><input id="en_subject" placeholder="Subject line" aria-label="English subject line"></div>
+        <div class="opts" id="opts_en"></div>
+        <div class="bodywrap"><textarea class="body" id="en_body" placeholder="Your English notice appears here. You can write or edit it yourself." aria-label="English notice" lang="en" spellcheck="true"></textarea></div>
+        <div class="lfoot"><div class="short">
+          <label><span>Text message (SMS)<em id="en_smsc"></em></span><textarea id="en_sms" aria-label="English SMS"></textarea></label>
+          <label><span>Social post<em id="en_socc"></em></span><textarea id="en_social" aria-label="English social post"></textarea></label></div>
+          <div class="meta" id="meta_en"></div></div>
+      </article>
+      <article class="card lang es" id="cardEs">
+        <div class="lhead"><span class="badge">ES</span><b>Español</b><button class="stale" id="staleEs" title="Spanish was edited. Press Ctrl+[ to update the English.">EN out of date</button><span class="sp"></span>
+          <button class="btn sm" id="bToEn" title="Translate my Spanish edit into English (Ctrl+[)">← English</button><button class="btn sm ghost" id="bCopyEs" title="Copy Spanish (Alt+Shift+C)">Copy</button></div>
+        <div class="subj"><input id="es_subject" placeholder="Asunto" aria-label="Spanish subject line"></div>
+        <div class="opts" id="opts_es"></div>
+        <div class="bodywrap"><textarea class="body" id="es_body" placeholder="Su aviso en español aparece aquí. También puede escribirlo o editarlo." aria-label="Spanish notice" lang="es" spellcheck="true"></textarea></div>
+        <div class="lfoot"><div class="short">
+          <label><span>Mensaje de texto (SMS)<em id="es_smsc"></em></span><textarea id="es_sms" aria-label="Spanish SMS"></textarea></label>
+          <label><span>Publicación en redes<em id="es_socc"></em></span><textarea id="es_social" aria-label="Spanish social post"></textarea></label></div>
+          <div class="meta" id="meta_es"></div></div>
+      </article>
+    </section>
+
+    <aside class="checks card" id="checks" aria-label="Checks">
+      <div class="sumcard"><div class="ring" id="ring">–</div><div><b id="sumTitle">Nothing to check yet</b><small id="sumSub">Draft or write a notice to see the checks.</small></div></div>
+      <h3>Consistency and facts</h3><div id="issues"><div class="empty">No notice yet.</div></div>
+      <h3 style="margin-top:16px">Reading level</h3><div id="reading"><div class="empty">Appears once there is text.</div></div>
+      <h3 style="margin-top:16px">Missing facts</h3><div id="missing"></div>
+      <div style="margin-top:14px;display:grid;gap:8px"><button class="btn sm" id="bExtras" title="Write new subject lines, SMS and social posts from the current text (Alt+R)">Refresh subjects and short versions <kbd>Alt+R</kbd></button></div>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <div class="prog" id="prog"><i class="spin"></i><span id="progText"></span><button class="btn sm" id="bStop">Stop <kbd>Esc</kbd></button></div>
+    <span id="saved"></span><span class="sp"></span>
+    <span id="modelInfo"></span><span><kbd>Ctrl+K</kbd> all commands</span><span><kbd>?</kbd> shortcuts</span>
+  </footer>
+</div>
+
+<div class="ov" id="ovPal"><div class="modal pal"><input id="palIn" placeholder="Type a command…" autocomplete="off" aria-label="Command"><div class="list" id="palList"></div></div></div>
+<div class="ov" id="ovKeys"><div class="modal"><h2>Keyboard shortcuts</h2><div class="grid2" id="keysGrid"></div><div class="mrow"><button class="btn" data-close>Close <kbd>Esc</kbd></button></div></div></div>
+<div class="ov" id="ovOpen"><div class="modal"><h2>Open a saved draft</h2><input class="field" id="openQ" placeholder="Search drafts…" aria-label="Search drafts"><div class="list" id="openList"></div>
+  <div class="mrow"><span class="sp" style="color:var(--muted);align-self:center;font-size:12.5px"><kbd>↑</kbd> <kbd>↓</kbd> choose · <kbd>Enter</kbd> open · <kbd>Delete</kbd> remove</span><button class="btn" data-close>Close</button></div></div></div>
+<div class="ov" id="ovTpl"><div class="modal"><h2>Templates</h2><div class="list" id="tplList"></div>
+  <div class="mrow"><span class="sp" style="color:var(--muted);align-self:center;font-size:12.5px"><kbd>Enter</kbd> use · <kbd>Delete</kbd> remove yours</span><button class="btn" id="bTplSave">Save current brief as template <kbd>Alt+Shift+T</kbd></button><button class="btn" data-close>Close</button></div></div></div>
+<div class="ov" id="ovTplName"><div class="modal"><h2>Save as template</h2>
+  <input class="field" id="tplName" placeholder="Template name" aria-label="Template name"><label style="display:flex;gap:8px;margin-top:10px;align-items:center"><input type="checkbox" id="tplText"> Also keep the current English and Spanish text</label>
+  <div class="mrow"><button class="btn" data-close>Cancel</button><button class="btn primary" id="tplSaveGo">Save <kbd>Enter</kbd></button></div></div></div>
+<div class="ov" id="ovExp"><div class="modal"><h2>Export</h2>
+  <h3>Format</h3><div class="seg" id="expFmt"><label><input type="radio" name="efmt" value="html" checked>Web page (.html)</label><label><input type="radio" name="efmt" value="md">Markdown (.md)</label><label><input type="radio" name="efmt" value="txt">Plain text (.txt)</label></div>
+  <h3 style="margin-top:14px">Languages</h3><div class="seg" id="expScope"><label><input type="radio" name="escope" value="both" checked>Both</label><label><input type="radio" name="escope" value="en">English</label><label><input type="radio" name="escope" value="es">Spanish</label></div>
+  <label style="display:flex;gap:8px;margin-top:14px;align-items:center"><input type="checkbox" id="expExtras" checked> Include subject line, SMS and social post</label>
+  <div id="expOut" style="margin-top:12px;color:var(--muted);font-size:13px"></div>
+  <div class="mrow"><button class="btn" id="expReveal" style="display:none">Show in folder</button><button class="btn" data-close>Close</button><button class="btn primary" id="expGo">Export <kbd>Enter</kbd></button></div></div></div>
+<div class="ov" id="ovSet"><div class="modal set"><h2>Settings</h2>
+  <h4>Your organization</h4><label class="f"><span>Organization name (used in drafts)</span><input class="field" id="s_org_name" placeholder="Example College"></label>
+  <div class="row2"><label class="f"><span>Default contact name</span><input class="field" id="s_contact_name"></label><label class="f"><span>Default contact phone</span><input class="field" id="s_contact_phone"></label></div>
+  <label class="f"><span>Default contact email</span><input class="field" id="s_contact_email"></label>
+  <div class="row2"><label class="f"><span>English signature (added under every draft)</span><textarea class="field" id="s_signature_en" rows="3"></textarea></label><label class="f"><span>Firma en español</span><textarea class="field" id="s_signature_es" rows="3"></textarea></label></div>
+  <h4>AI (runs on this PC with Ollama)</h4>
+  <div class="row2"><label class="f"><span>Model</span><select class="field" id="s_model"></select></label><label class="f"><span>Spanish voice</span><select class="field" id="s_spanish_register"><option value="usted">Formal (usted / ustedes)</option><option value="tu">Friendly (tú)</option></select></label></div>
+  <label class="f"><span>Ollama address (this PC only)</span><input class="field" id="s_ollama_url"></label>
+  <h4>Glossary (terms that must always be translated the same way)</h4><div id="gloss"></div><button class="btn sm" id="glossAdd">+ Add term</button>
+  <h4>Look</h4><label class="f"><span>Theme</span><select class="field" id="s_theme"><option value="auto">Match Windows</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+  <div id="dataInfo" style="color:var(--faint);font-size:12px;margin-top:8px"></div>
+  <div class="mrow"><button class="btn" data-close>Cancel</button><button class="btn primary" id="setSave">Save <kbd>Ctrl+Enter</kbd></button></div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/ui/app.js"></script>
+</body></html>

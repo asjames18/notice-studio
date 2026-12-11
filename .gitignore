@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+app/data/
+dist/
+packaging/runtime/*.zip
+
+# user data and personal content
+settings.json
+email-cache.json
+ai-settings.json
+drafts/
+exports/
+backups/
+logs/
+*.log
+.venv/
+venv/
+*.zip
+
+# secrets
+.env
+.env.*
+!.env.example

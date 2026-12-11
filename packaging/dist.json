@@ -1,0 +1,6 @@
+{"zip_prefix": "NoticeStudio-Setup", "version_file": "ns_paths.py", "version_regex": "^VERSION = \"([^\"]+)\"",
+ "app_files": ["notice_studio.pyw", "ns_paths.py", "ns_checks.py", "ns_store.py", "ns_ai.py", "ns_export.py", "notice.ico",
+               "ui/index.html", "ui/app.css", "ui/app.js", "ui/notice.png", "ui/favicon.png"],
+ "top_files": ["Install-NoticeStudio.cmd", "Uninstall-NoticeStudio.cmd", "README.md"],
+ "installer_files": ["Install-NoticeStudio.ps1", "Uninstall-NoticeStudio.ps1", "SetupCommon.ps1"],
+ "runtime": {"file": "python-3.13.17-embed-amd64.zip", "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"}}

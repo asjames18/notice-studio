@@ -1,0 +1,7 @@
+{"audience": "all", "type": "outage", "tone": "neutral",
+ "headline": "Scheduled maintenance on the Canvas learning system and student email",
+ "dates": "Saturday, December 12, 2026", "times": "10:00 PM to 2:00 AM ET", "location": "",
+ "contact_name": "IT Help Desk", "contact_email": "helpdesk@example.edu", "contact_phone": "(555) 010-0199",
+ "links": "https://example.edu/it-status",
+ "action": "Save your work before 10:00 PM.",
+ "details": "Canvas, student email and Wi-Fi sign-in will be unavailable during the window. Assignments due Saturday night are extended until Sunday at 11:59 PM."}
